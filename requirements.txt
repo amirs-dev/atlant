@@ -1,2 +1,16 @@
-# Install the package and its dependencies from pyproject.toml.
-.
+# Runtime dependencies, same ranges as pyproject.toml. Python >= 3.12.
+# Only the libraries: run from the repo root with `python main.py`.
+# For the `atlant` command use `pip install .`, for tests `pip install -e '.[test]'`.
+textual>=8.2,<9
+pydantic>=2,<3
+requests>=2.31,<3
+rich>=14,<16
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+jsonschema>=4.23,<5
+python-dotenv>=1,<2
+ruff>=0.11,<1  # run by the lint/format macros
+PyYAML>=6,<7
+typing_extensions>=4.12,<5
+google-genai>=1.19,<2
+fake-useragent>=2.2,<3

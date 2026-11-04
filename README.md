@@ -33,7 +33,7 @@ python -m pip install .
 atlant --help
 ```
 
-Для разработки: `python -m pip install -e '.[test]'`. `python -m pip install -r requirements.txt` устанавливает этот же пакет и зависимости из `pyproject.toml`. Команду `atlant` после установки можно запускать из любого каталога; инструкции моделей включены в пакет.
+Для разработки: `python -m pip install -e '.[test]'`. `python -m pip install -r requirements.txt` ставит только зависимости, без пакета: тогда Atlant запускается из корня репозитория через `python main.py`. Команду `atlant` после установки можно запускать из любого каталога; инструкции моделей включены в пакет.
 
 ## Запуск
 
