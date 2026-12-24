@@ -46,8 +46,8 @@ def make(code: str) -> dict:
 
     try:
         os.remove(temp_file_name)
-    except:
-        ...
+    except OSError:
+        pass
     logger.info(
         f"Code formatting ended with exitcode={result.returncode}, formatted code saved, temporary file removed"
     )

@@ -56,11 +56,11 @@ def _summary(response: dict) -> dict:
     if len(summary["behavior"]) > 4000:
         raise ValueError("summary.behavior exceeds 4000 characters")
     summary = {"limitations": [], **summary}
-    for field in ("exports", "issues", "limitations"):
-        if not isinstance(summary.get(field), list) or any(
-            not isinstance(v, str) for v in summary[field]
+    for key in ("exports", "issues", "limitations"):
+        if not isinstance(summary.get(key), list) or any(
+            not isinstance(v, str) for v in summary[key]
         ):
-            raise ValueError(f"summary.{field} must be a string array")
+            raise ValueError(f"summary.{key} must be a string array")
     return summary
 
 

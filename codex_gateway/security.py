@@ -3,7 +3,7 @@ from __future__ import annotations
 import secrets
 from pathlib import Path
 
-from fastapi import Header, HTTPException, status
+from fastapi import HTTPException, status
 
 
 def require_bearer_token(

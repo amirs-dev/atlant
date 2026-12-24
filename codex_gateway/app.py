@@ -8,8 +8,6 @@ import time
 from pathlib import Path
 from typing import Any
 
-logger = logging.getLogger(__name__)
-
 from fastapi import FastAPI, Header, HTTPException, Request, status
 from fastapi.responses import JSONResponse
 
@@ -48,6 +46,8 @@ from .structured_output import (
     validate_json_schema,
     native_output_schema,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def _ensure_read_only_workspace_allowed(
@@ -315,9 +315,8 @@ def _run_chat(
         if record.owner_run_id:
             if run_cancelled is None:
                 raise CodexRunCancelledError()
-            cancelled = lambda: run_cancelled(
-                record.owner_run_id, record.owner_attempt_id
-            )
+            def cancelled():
+                return run_cancelled(record.owner_run_id, record.owner_attempt_id)
             if cancelled():
                 raise CodexRunCancelledError()
         store.append_transcript(record.session_id, "User", payload.message)
